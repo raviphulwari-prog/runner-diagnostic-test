@@ -1,0 +1,20 @@
+name: Runner Diagnostic Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  runner-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check runner assignment
+        run: |
+          echo "RUNNER SUCCESS"
+          echo "Runner: $RUNNER_NAME"
+          echo "OS: $RUNNER_OS"
+          echo "Machine: $RUNNER_ARCH"
+          date -u
+
+      - name: Complete test
+        run: echo "DIAGNOSTIC COMPLETED"
